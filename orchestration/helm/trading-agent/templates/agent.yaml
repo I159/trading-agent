@@ -22,6 +22,35 @@ spec:
           value: "nats://nats.{{ .Values.namespace }}.svc.cluster.local:4222"
         - name: LOG_LEVEL
           value: {{ .Values.agent.env.logLevel | quote }}
+        - name: BYBIT_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: trading-agent-secrets
+              key: bybit-api-key
+        - name: BYBIT_API_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: trading-agent-secrets
+              key: bybit-api-secret
+        - name: BINANCE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: trading-agent-secrets
+              key: binance-api-key
+        - name: BINANCE_API_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: trading-agent-secrets
+              key: binance-api-secret
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: trading-agent-secrets
+              key: openai-api-key
+        - name: BYBIT_TESTNET
+          value: {{ .Values.secrets.bybitTestnet | quote }}
+        - name: BINANCE_TESTNET
+          value: {{ .Values.secrets.binanceTestnet | quote }}
         resources:
           requests:
             memory: {{ .Values.agent.resources.requests.memory | quote }}

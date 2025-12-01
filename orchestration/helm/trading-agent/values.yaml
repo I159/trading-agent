@@ -1,5 +1,14 @@
 namespace: trading-agent
 
+secrets:
+  bybitApiKey: ""
+  bybitApiSecret: ""
+  binanceApiKey: ""
+  binanceApiSecret: ""
+  openaiApiKey: ""
+  bybitTestnet: "true"
+  binanceTestnet: "true"
+
 nats:
   image: nats:2.10-alpine
   storage: 1Gi

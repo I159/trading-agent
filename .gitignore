@@ -36,4 +36,6 @@ venv/
 chroma_db/
 *.db
 
+orchestration/helm/trading-agent/secrets.yaml
+
 WARP.md
