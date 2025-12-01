@@ -1,0 +1,54 @@
+namespace: trading-agent
+
+nats:
+  image: nats:2.10-alpine
+  storage: 1Gi
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "100m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+
+gateway:
+  replicaCount: 2
+  image:
+    repository: trading-agent-gateway
+    tag: latest
+    pullPolicy: Always
+  service:
+    type: LoadBalancer
+    port: 8000
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "500m"
+  env:
+    logLevel: INFO
+
+agent:
+  replicaCount: 3
+  image:
+    repository: trading-agent-worker
+    tag: latest
+    pullPolicy: Always
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "200m"
+    limits:
+      memory: "512Mi"
+      cpu: "1000m"
+  env:
+    logLevel: INFO
+
+keda:
+  minReplicas: 3
+  maxReplicas: 20
+  lagThreshold: 5
+  pollingInterval: 30
+  cooldownPeriod: 120

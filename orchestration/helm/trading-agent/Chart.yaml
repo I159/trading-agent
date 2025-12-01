@@ -1,0 +1,6 @@
+apiVersion: v2
+name: trading-agent
+description: AI Trading Agent with NATS JetStream and KEDA auto-scaling
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
